@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5c937196b0d3862051ed1f80bfb421ed {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>04/06/2026</span>
+                <span style="font-weight: bold;">9</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mayas</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mixtecos</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahuas</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Tsetzal</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Yoreme-Mayo</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Otomí</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 1 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 04/06/2026 a 04/06/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        9
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_5c937196b0d3862051ed1f80bfb421ed" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5c937196b0d3862051ed1f80bfb421ed = L.map(
+                "map_5c937196b0d3862051ed1f80bfb421ed",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c238215ca94e7807e7ea2cee4543fe33 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c238215ca94e7807e7ea2cee4543fe33.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_0060c25cdc990cb2285cf80b2c924d70 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_0060c25cdc990cb2285cf80b2c924d70.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_61fd8f80fdc02ce193927546a42a3308 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_61fd8f80fdc02ce193927546a42a3308.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_f4b5f5d8c79282b6ddd4d6c80614696a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_8384a07245cae24e102c408b82d55cc8 = L.circleMarker(
+                [19.737808, -88.080027],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f4b5f5d8c79282b6ddd4d6c80614696a);
+        
+    
+        var popup_53c1bc799e28409725fa4543c0378401 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7d938da50e60519016483a243fd464e9 = $(`<div id="html_7d938da50e60519016483a243fd464e9" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Habitantes de comunidades rurales de Felipe Carrillo Puerto continúan afectados por constantes interrupciones en el suministro eléctrico</strong><br>                 <small><strong>📌Lugar:</strong> Felipe Carrillo Puerto, Quintana Roo</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     Las constantes fallas en el servicio de energía eléctrica continúan afectando a diversas comunidades rurales                 </p>                 <a href='https://quintanaroohoy.com/quintanaroo/fcp/fallas-electricas-comunidades-rurales-felipe-carrillo-puerto/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_53c1bc799e28409725fa4543c0378401.setContent(html_7d938da50e60519016483a243fd464e9);
+            
+        
+
+        circle_marker_8384a07245cae24e102c408b82d55cc8.bindPopup(popup_53c1bc799e28409725fa4543c0378401)
+        ;
+
+        
+    
+    
+            circle_marker_8384a07245cae24e102c408b82d55cc8.bindTooltip(
+                `<div>
+                     Mayas - Habitantes de comunidades rurales de Felipe Carrillo Puerto continúan afectados por constantes interrupciones en el suministro eléctrico
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c1848a40f6127a3b7be64743485a41e2 = L.circleMarker(
+                [19.8936827, -99.3487182],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f4b5f5d8c79282b6ddd4d6c80614696a);
+        
+    
+        var popup_052adb09152e03d089bffb97c56909a1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_496e6982eca388896b3d99af3ac29ac6 = $(`<div id="html_496e6982eca388896b3d99af3ac29ac6" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidad indígena hñähñü de Tepeji demanda apoyos al gobierno</strong><br>                 <small><strong>📌Lugar:</strong> Tepeji del Río, Hidalgo</small><br>                 <small><strong>👥Pueblo:</strong> Otomí</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     Habitantes de la comunidad indígena hñähñü San Ildefonso                 </p>                 <a href='https://www.milenio.com/comunidad/comunidad-indigena-hnahnu-tepeji-demanda-apoyos' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_052adb09152e03d089bffb97c56909a1.setContent(html_496e6982eca388896b3d99af3ac29ac6);
+            
+        
+
+        circle_marker_c1848a40f6127a3b7be64743485a41e2.bindPopup(popup_052adb09152e03d089bffb97c56909a1)
+        ;
+
+        
+    
+    
+            circle_marker_c1848a40f6127a3b7be64743485a41e2.bindTooltip(
+                `<div>
+                     Otomí - Comunidad indígena hñähñü de Tepeji demanda apoyos al gobierno
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_f4b5f5d8c79282b6ddd4d6c80614696a.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_9400b844b33926663f3ce330eb1a9660 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_69c8a077842aaa43d17a567ad71a7c32 = L.circleMarker(
+                [25.601363, -109.054311],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_9400b844b33926663f3ce330eb1a9660);
+        
+    
+        var popup_ba8f2c89cf52ded2a9129aac1b09dee7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dbb02ee3123af462a33a98b106f5e25a = $(`<div id="html_dbb02ee3123af462a33a98b106f5e25a" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Es positivo que se realicen mesas de trabajo en comunidades indígenas de Ahome: Alcalde</strong><br>                 <small><strong>📌Lugar:</strong> Topolobampo, Sinaloa</small><br>                 <small><strong>👥Pueblo:</strong> Yoreme-Mayo</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     El presidente municipal de Ahome, Antonio Menéndez de Llano Bermúdez                 </p>                 <a href='https://lineadirectaportal.com/sinaloa/es-positivo-que-se-realicen-mesas-de-trabajo-en-comunidades-indigenas-de-ahome-alcalde-2026-06-03__1639309' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_ba8f2c89cf52ded2a9129aac1b09dee7.setContent(html_dbb02ee3123af462a33a98b106f5e25a);
+            
+        
+
+        circle_marker_69c8a077842aaa43d17a567ad71a7c32.bindPopup(popup_ba8f2c89cf52ded2a9129aac1b09dee7)
+        ;
+
+        
+    
+    
+            circle_marker_69c8a077842aaa43d17a567ad71a7c32.bindTooltip(
+                `<div>
+                     Yoreme-Mayo - Es positivo que se realicen mesas de trabajo en comunidades indígenas de Ahome: Alcalde
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9845c2717b6ea7b58253884d8ce1661f = L.circleMarker(
+                [18.7257298, -87.7072263],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_9400b844b33926663f3ce330eb1a9660);
+        
+    
+        var popup_d97f590886eda7323bd3aa58ea5b17e4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c83659f477d8a9db78c42d512693357a = $(`<div id="html_c83659f477d8a9db78c42d512693357a" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Semarnat se reúne con habitantes de Mahahual y descarta creación de un Área Natural Protegida en la zona</strong><br>                 <small><strong>📌Lugar:</strong> Mahahual, Quintana Roo</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     La titular de la Secretaría de Medio Ambiente y Recursos Naturales (Semarnat)                 </p>                 <a href='https://grupoanimal.mx/estados/semarnat-descarta-area-natural-protegida-mahahual' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d97f590886eda7323bd3aa58ea5b17e4.setContent(html_c83659f477d8a9db78c42d512693357a);
+            
+        
+
+        circle_marker_9845c2717b6ea7b58253884d8ce1661f.bindPopup(popup_d97f590886eda7323bd3aa58ea5b17e4)
+        ;
+
+        
+    
+    
+            circle_marker_9845c2717b6ea7b58253884d8ce1661f.bindTooltip(
+                `<div>
+                     Mayas - Semarnat se reúne con habitantes de Mahahual y descarta creación de un Área Natural Protegida en la zona
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_9400b844b33926663f3ce330eb1a9660.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_a4595cd2a6f2c3d5a4e279a54ef700ba = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_1e7dc9a634093114df927d0c07891fd4 = L.circleMarker(
+                [17.4905531, -99.1322116],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a4595cd2a6f2c3d5a4e279a54ef700ba);
+        
+    
+        var popup_9dd605d8aad9f1388720a322fe3d4a67 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f256e9ad1f48c73b6b122000d61d7824 = $(`<div id="html_f256e9ad1f48c73b6b122000d61d7824" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Desplazamientos forzados, crimen organizado y la Corte</strong><br>                 <small><strong>📌Lugar:</strong> Chilapa de Álvarez, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     Probablemente una de las muestras más claras del control territorial que ejerce el crimen organizado                 </p>                 <a href='https://lasillarota.com/opinion/columnas/2026/6/3/desplazamientos-forzados-crimen-organizado-la-corte-602336.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_9dd605d8aad9f1388720a322fe3d4a67.setContent(html_f256e9ad1f48c73b6b122000d61d7824);
+            
+        
+
+        circle_marker_1e7dc9a634093114df927d0c07891fd4.bindPopup(popup_9dd605d8aad9f1388720a322fe3d4a67)
+        ;
+
+        
+    
+    
+            circle_marker_1e7dc9a634093114df927d0c07891fd4.bindTooltip(
+                `<div>
+                     Nahuas - Desplazamientos forzados, crimen organizado y la Corte
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3192a4c27a4d4942ff3ea97bf449fac0 = L.circleMarker(
+                [16.9717161, -92.5192124],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a4595cd2a6f2c3d5a4e279a54ef700ba);
+        
+    
+        var popup_7bba4cc692290adb459c441f101d5330 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3f0ceaa793ba1eea98285d0219ef9399 = $(`<div id="html_3f0ceaa793ba1eea98285d0219ef9399" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Expulsan a poblador de Chenalhó tras denunciar presunta corrupción</strong><br>                 <small><strong>📌Lugar:</strong> Chenalhó, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsetzal</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     Un habitante de la cabecera municipal de San Pedro Chenalhó fue expulsado de su vivienda y desconocido                 </p>                 <a href='https://prensalibrechiapas.com/chiapas/item/16329-expulsan-a-poblador-de-chenalh%C3%B3-tras-denunciar-presunta-corrupci%C3%B3n' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_7bba4cc692290adb459c441f101d5330.setContent(html_3f0ceaa793ba1eea98285d0219ef9399);
+            
+        
+
+        circle_marker_3192a4c27a4d4942ff3ea97bf449fac0.bindPopup(popup_7bba4cc692290adb459c441f101d5330)
+        ;
+
+        
+    
+    
+            circle_marker_3192a4c27a4d4942ff3ea97bf449fac0.bindTooltip(
+                `<div>
+                     Tsetzal - Expulsan a poblador de Chenalhó tras denunciar presunta corrupción
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_a4595cd2a6f2c3d5a4e279a54ef700ba.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_2bcce9712973c87806ce486d4c215b3d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_8cfafa10c6ffc8dc0d23f5656accb711 = L.circleMarker(
+                [17.2225702, -97.853395],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_2bcce9712973c87806ce486d4c215b3d);
+        
+    
+        var popup_6a37ceb5ed19eb088a801c3e6c0681ca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8b297c5de0c6ffb6a22903aee9c564a5 = $(`<div id="html_8b297c5de0c6ffb6a22903aee9c564a5" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>San Martín Itunyoso, Oaxaca, se queda sin presidente municipal nuevamente</strong><br>                 <small><strong>📌Lugar:</strong> San Martín Itunyoso, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Mixtecos</small><br>                 <small><strong>🌍Tipo:</strong> Electoral</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     La Sala Superior del Tribunal Electoral del Poder Judicial de la Federación (TEPJF)                 </p>                 <a href='https://oaxaca.eluniversal.com.mx/municipios/san-martin-itunyoso-oaxaca-se-queda-sin-presidente-municipal-nuevamente/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_6a37ceb5ed19eb088a801c3e6c0681ca.setContent(html_8b297c5de0c6ffb6a22903aee9c564a5);
+            
+        
+
+        circle_marker_8cfafa10c6ffc8dc0d23f5656accb711.bindPopup(popup_6a37ceb5ed19eb088a801c3e6c0681ca)
+        ;
+
+        
+    
+    
+            circle_marker_8cfafa10c6ffc8dc0d23f5656accb711.bindTooltip(
+                `<div>
+                     Mixtecos - San Martín Itunyoso, Oaxaca, se queda sin presidente municipal nuevamente
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_2bcce9712973c87806ce486d4c215b3d.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_c457010f13e3beec0b55e9137050d6c9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_3c5527cada8dd4299f4e2384132d3c99 = L.circleMarker(
+                [16.9706505, -99.2831355],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c457010f13e3beec0b55e9137050d6c9);
+        
+    
+        var popup_762b0b4400d4b31482026c457da67546 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e8ce79a96d845a783b0c71c98fbcd4eb = $(`<div id="html_e8ce79a96d845a783b0c71c98fbcd4eb" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>A 28 años de la matanza de El Charco, Erika Zamora sobreviviente exige desmilitarizar Guerrero</strong><br>                 <small><strong>📌Lugar:</strong> Tecoanapa, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Mixteco y Tlapaneco</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     Éricka Zamora Pardo, sobreviviente y ex combatiente del Ejército Revolucionario del Pueblo Insurgente (ERPI)                 </p>                 <a href='https://cimacnoticias.com.mx/2026/06/04/a-28-anos-de-la-matanza-de-el-charco-erika-zamora-sobreviviente-exige-desmilitarizar-guerrero/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_762b0b4400d4b31482026c457da67546.setContent(html_e8ce79a96d845a783b0c71c98fbcd4eb);
+            
+        
+
+        circle_marker_3c5527cada8dd4299f4e2384132d3c99.bindPopup(popup_762b0b4400d4b31482026c457da67546)
+        ;
+
+        
+    
+    
+            circle_marker_3c5527cada8dd4299f4e2384132d3c99.bindTooltip(
+                `<div>
+                     Mixteco y Tlapaneco - A 28 años de la matanza de El Charco, Erika Zamora sobreviviente exige desmilitarizar Guerrero
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_c457010f13e3beec0b55e9137050d6c9.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_f23c15fc441261ae4eb6114597b6deb9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_f23c15fc441261ae4eb6114597b6deb9.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var feature_group_90fabe934044d555279863b68840ae95 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_40cf4732849de2e6f78749d5351c6a48 = L.circleMarker(
+                [16.8700854, -98.7222074],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_90fabe934044d555279863b68840ae95);
+        
+    
+        var popup_a63544b4f58f65ca32ba30ad1f3ac522 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0a9cf184d06f81f64ea5fda0a63c9c34 = $(`<div id="html_0a9cf184d06f81f64ea5fda0a63c9c34" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Advierten reactivación de conflicto agrario por incumplimiento del estado en pagos</strong><br>                 <small><strong>📌Lugar:</strong> San Luis Acatlán, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Mixtecos</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 04/06/2026</small><br>                 <p style="font-size:11px;">                     Autoridades de la comunidad de San Marcos Tuxtepec perteneciente al municipio de San Luis Acatlán                 </p>                 <a href='https://oem.com.mx/elsoldeacapulco/local/advierten-reactivacion-de-conflicto-agrario-por-incumplimiento-del-estado-en-pagos-30349162' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_a63544b4f58f65ca32ba30ad1f3ac522.setContent(html_0a9cf184d06f81f64ea5fda0a63c9c34);
+            
+        
+
+        circle_marker_40cf4732849de2e6f78749d5351c6a48.bindPopup(popup_a63544b4f58f65ca32ba30ad1f3ac522)
+        ;
+
+        
+    
+    
+            circle_marker_40cf4732849de2e6f78749d5351c6a48.bindTooltip(
+                `<div>
+                     Mixtecos - Advierten reactivación de conflicto agrario por incumplimiento del estado en pagos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_90fabe934044d555279863b68840ae95.addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+        
+    
+            var layer_control_a1d0612a29dda6bff293f8b4f8f5f9cf_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_c238215ca94e7807e7ea2cee4543fe33,
+                },
+                overlays :  {
+                    "Religioso" : feature_group_0060c25cdc990cb2285cf80b2c924d70,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_61fd8f80fdc02ce193927546a42a3308,
+                    "Social" : feature_group_f4b5f5d8c79282b6ddd4d6c80614696a,
+                    "Medioambiental" : feature_group_9400b844b33926663f3ce330eb1a9660,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_a4595cd2a6f2c3d5a4e279a54ef700ba,
+                    "Electoral" : feature_group_2bcce9712973c87806ce486d4c215b3d,
+                    "Crimen organizado" : feature_group_c457010f13e3beec0b55e9137050d6c9,
+                    "Pol\u00edtico" : feature_group_f23c15fc441261ae4eb6114597b6deb9,
+                    "Agrario" : feature_group_90fabe934044d555279863b68840ae95,
+                },
+            };
+            let layer_control_a1d0612a29dda6bff293f8b4f8f5f9cf = L.control.layers(
+                layer_control_a1d0612a29dda6bff293f8b4f8f5f9cf_layers.base_layers,
+                layer_control_a1d0612a29dda6bff293f8b4f8f5f9cf_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_5c937196b0d3862051ed1f80bfb421ed);
+
+        
+    
+            map_5c937196b0d3862051ed1f80bfb421ed.fitBounds(
+                [[17.4905531, -99.1322116], [16.9717161, -92.5192124], [19.737808, -88.080027], [25.601363, -109.054311], [19.8936827, -99.3487182], [17.2225702, -97.853395], [16.8700854, -98.7222074], [18.7257298, -87.7072263], [16.9706505, -99.2831355]],
+                {}
+            );
+        
+</script>
+</html>
